@@ -106,6 +106,44 @@ html{scroll-behavior:smooth} body{max-width:100%;overflow-x:hidden} img,video,if
 @media (min-width:768px){.magic-mobile{display:none!important}.magic-desktop{display:block!important}}
 </style>
 
+<style id="magictouch-hero-motion">
+
+  /* Keep the hero image inside its original frame */
+  .magic-mobile section.bg-surface-dark > div.w-full,
+  .magic-desktop section.bg-surface-dark > div.w-full {
+    overflow: hidden;
+  }
+
+  /* Smooth cinematic fabric and mannequin movement */
+  .magic-mobile img[alt="Magictouch atelier mannequin draped with vibrant woven and printed fabrics"],
+  .magic-desktop img[alt="Magictouch atelier mannequin draped with vibrant woven and printed fabrics"] {
+    transform-origin: center center;
+    animation: magicTouchHeroDrift 24s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  @keyframes magicTouchHeroDrift {
+    from {
+      transform: scale(1.015) translateY(0);
+    }
+
+    to {
+      transform: scale(1.055) translateY(-0.25%);
+    }
+  }
+
+  /* Respect reduced-motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    .magic-mobile img[alt="Magictouch atelier mannequin draped with vibrant woven and printed fabrics"],
+    .magic-desktop img[alt="Magictouch atelier mannequin draped with vibrant woven and printed fabrics"] {
+      animation: none;
+      transform: none;
+      will-change: auto;
+    }
+  }
+
+</style>
+
 </head>
 <body>
 <div class="magic-mobile">
