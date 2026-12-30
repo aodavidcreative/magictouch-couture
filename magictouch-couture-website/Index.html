@@ -144,6 +144,40 @@ html{scroll-behavior:smooth} body{max-width:100%;overflow-x:hidden} img,video,if
 
 </style>
 
+<style id="magictouch-hero-motion-fix">
+
+  .magic-mobile section.bg-surface-dark > div.w-full,
+  .magic-desktop section.bg-surface-dark > div.w-full {
+    overflow: hidden;
+  }
+
+  .magic-mobile img[src="images/image_1.png"],
+  .magic-desktop img[src="images/image_1.png"] {
+    display: block;
+    transform-origin: center center;
+    animation: magicTouchHeroDriftFix 16s ease-in-out infinite alternate !important;
+  }
+
+  @keyframes magicTouchHeroDriftFix {
+    0% {
+      transform: scale(1.02) translate3d(-0.3%, 0, 0);
+    }
+
+    100% {
+      transform: scale(1.09) translate3d(0.3%, -0.2%, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .magic-mobile img[src="images/image_1.png"],
+    .magic-desktop img[src="images/image_1.png"] {
+      animation: none !important;
+      transform: none !important;
+    }
+  }
+
+</style>
+
 </head>
 <body>
 <div class="magic-mobile">
